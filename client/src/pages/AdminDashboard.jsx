@@ -24,12 +24,13 @@ export default function AdminDashboard() {
     try {
       await api.put(`/incidents/${id}`, { status });
       setMessage('✅ Status updated!');
-      fetchAll();
-      if (selected?.id === id) setSelected({ ...selected, status });
+      const res = await api.get('/incidents/all');
+      setIncidents(res.data);
+      const updated = res.data.find(i => i.id === id);
+      if (updated) setSelected(updated);
       setTimeout(() => setMessage(''), 3000);
     } catch (err) { setMessage('❌ Failed to update status'); }
   };
-
   const addNote = async (id) => {
     if (!note.trim()) return;
     try {

@@ -34,15 +34,14 @@ const getMyIncidents = async (req, res) => {
   try {
     const incidents = await prisma.incident.findMany({
       where: { userId: req.user.id },
-      include: { notes: true },
-      orderBy: { createdAt: 'desc' }
+      orderBy: { createdAt: 'desc' },
+      include: { notes: true }
     });
     res.json(incidents);
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 };
-
 // Get all incidents (admin)
 const getAllIncidents = async (req, res) => {
   try {
