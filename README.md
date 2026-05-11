@@ -7,6 +7,8 @@ It allows users to report security incidents and administrators to review, track
 
 ## 👥 Team
 - Muhammad Yaseen
+- Moeez Azhar
+- Ijaz Ahmad
 
 ---
 
